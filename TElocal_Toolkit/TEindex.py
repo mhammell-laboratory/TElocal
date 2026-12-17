@@ -372,6 +372,8 @@ class TEfeatures(object):
             logging.error("cannot open such file %s !\n" % self.__srcfile)
             sys.exit(1)
 
+        # Keep first-seen order in the serialized list. Use a transient set for lookup.
+        seen_elements = set(self._elements)
         name_idx = 0
         linenum = 0
         for line in f:
@@ -418,7 +420,8 @@ class TEfeatures(object):
 
             full_name = transc_id+':'+ele_id+':'+family_id+':'+class_id+':'+strand
             ele_name = transc_id+':'+ele_id+':'+family_id+':'+class_id
-            if ele_name not in self._elements:
+            if ele_name not in seen_elements:
+                seen_elements.add(ele_name)
                 self._elements.append(ele_name)
 
             self._length.append(tlen)
